@@ -19,12 +19,13 @@ class ReorderBuffer:
     def add_entry(self, instruction):
         if self.is_full():
             return False
+        tag = self.tail
         entry = ROBEntry(instruction)
-        self.entries[self.tail] = entry
-        instruction.rob_tag = self.tail
+        self.entries[tag] = entry
+        instruction.rob_tag = tag
         self.tail = (self.tail +1) % self.capacity
         self.count = self.count +1
-        return True
+        return tag
     def get_head(self):
         if self.is_empty():
             return None
@@ -40,7 +41,7 @@ class ReorderBuffer:
     def get_entry(self,tag):
         if tag not in range(self.capacity):
             return None
-        if self.enteries[tag] is None:
+        if self.entries[tag] is None:
             return None
         return self.entries[tag]
 
