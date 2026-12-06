@@ -22,6 +22,7 @@ class Instruction:
         self.squashed = False #true if thrown away after a wrong branch guess
         self.issue_cycle = None #cycle it was issued
         self.start_cycle = None #cycle execution started
+        self.finish_cycle = None #cycle execution finished
         self.write_cycle = None #cycle its result was written
         self.commit_cycle = None #cycle it committed
 
