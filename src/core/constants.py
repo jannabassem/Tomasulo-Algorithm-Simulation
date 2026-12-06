@@ -25,4 +25,4 @@ POOL_OF = {
 POOL_SIZE = {"LOAD": 2, "STORE": 1, "ADDSUB": 2, "NOR": 1, "MUL": 1, "BEQ": 2, "CALLRET": 1}
 
 #execution latency in cycles for each pool
-LATENCY = {"LOAD": 4, "STORE": 1, "ADDSUB": 2, "NOR": 1, "MUL": 12, "BEQ": 1, "CALLRET": 1}
+LATENCY = {"LOAD": 4, "STORE": 4, "ADDSUB": 2, "NOR": 1, "MUL": 12, "BEQ": 1, "CALLRET": 1}
