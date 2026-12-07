@@ -1,6 +1,6 @@
 
 import unittest
-from src.core.rob import ReorderBuffer, ROBEntry
+from src.control.rob import ReorderBuffer, ROBEntry
 from src.core.instruction import Instruction
 
 
