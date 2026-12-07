@@ -9,7 +9,7 @@ class RegisterFile:
         #one slot per register, all start at 0
         self.values = [0] * 8
 
-    def read(selfself, r):
+    def read(self, r):
         #return the value of register r
         return 0 if r == 0 else self.values[r]
 

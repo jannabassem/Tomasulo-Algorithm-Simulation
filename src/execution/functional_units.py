@@ -49,6 +49,7 @@ def run_cycle(station, cycle, memory):
         if station.op in ("LOAD", "STORE"):
             #addr = base reg value + offset in station.A
             station.A = effective_address(station.Vj, station.A)
+            station.instr.address = station.A
     station.remaining -= 1
     if station.remaining == 0: #all cycles done
         station.finished = True

@@ -54,7 +54,7 @@ class IssueUnit:
         tag = self.status.get(reg)
         if tag is None:
             return self.regs.read(reg), None #nobody is producing it, read reg
-        entry = self.rob.find(tag) #somebody is producing it, look in rob
+        entry = self.rob.get_entry(tag) #somebody is producing it, look in rob
         if entry.ready:
             return entry.value, None
         return None, tag
