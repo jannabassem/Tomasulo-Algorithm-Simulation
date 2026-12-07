@@ -25,6 +25,7 @@ class Instruction:
         self.finish_cycle = None #cycle execution finished
         self.write_cycle = None #cycle its result was written
         self.commit_cycle = None #cycle it committed
+        self.address = None #full memory address of a load/store
 
     def clone(self):
         #return a separate copy

@@ -26,6 +26,8 @@ class ReservationStation:
         self.remaining = 0 #execution cycles still to go
         self.finished = False #execution done, result waiting to be written?
         self.result = None #the computed result
+        self.ready_at_issue = False #were both operands ready the moment it was issued
+        self.was_ready = False #were both operands ready at the end of prev cycle
 
     def fill(self, instr, vj, vk, qj, qk, dest):
         #put an issued instr into this station
@@ -39,6 +41,7 @@ class ReservationStation:
         self.Qk = qk
         self.A = instr.immediate #offset for load, store, none for others
         self.dest = dest
+        self.ready_at_issue = qj is None and qk is None
 
     def operands_ready(self):
         #true when no source is still waiting for a producer
