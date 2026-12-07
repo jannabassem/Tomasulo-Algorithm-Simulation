@@ -105,7 +105,7 @@ def parse_program_text(text, start_address=0):
     #pass 1: find every label and collect the instr lines
     #two passes are needed because BEQ can jump to a label defined later
     for line_number, raw in enumerate(text.splitlines(), start=1):
-        line = raw.split("#", 1)[0].strip() #drop the comment, trim spaces
+        line = raw.split("#", 1)[0].split(";", 1)[0].strip() #drop # and ; comments
         if not line:
             continue #blank or comment-only line
         if ":" in line:  #the line starts with a label
@@ -137,7 +137,7 @@ def parse_memory_text(text):
     #turn lines like '100 5' (address value) into a dictionary {address: value}
     data = {}
     for line_number, raw in enumerate(text.splitlines(), start=1):
-        line = raw.split("#", 1)[0].strip()
+        line = raw.split("#", 1)[0].split(";", 1)[0].strip() #drop # and ; comments
         if not line:
             continue
         parts = line.replace(",", " ").split()  #allow 'addr value' or 'addr, value'
