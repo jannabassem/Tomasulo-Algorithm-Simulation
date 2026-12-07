@@ -1,0 +1,16 @@
+Expected final state after program3.asm
+
+Registers:
+R0 = 0
+R1 = 0
+R2 = 1
+R3 = 15
+R4 = 0
+R5 = 0
+R6 = 0
+R7 = 0
+
+Memory:
+Memory[0] = 5
+Memory[1] = 1
+Memory[2] = 15
