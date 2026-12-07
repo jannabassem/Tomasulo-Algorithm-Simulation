@@ -16,9 +16,9 @@ class ReorderBuffer:
         if self.count == 0:
             return True
         return False
-    def add_entry(self, instruction):
+    def allocate(self, instruction):
         if self.is_full():
-            return False
+            return None
         tag = self.tail
         entry = ROBEntry(instruction)
         self.entries[tag] = entry
@@ -44,6 +44,28 @@ class ReorderBuffer:
         if self.entries[tag] is None:
             return None
         return self.entries[tag]
+
+    def flush_younger(self, sequence_id):
+        removed = []
+        first_younger = self.count
+
+        for i in range(self.count):
+            tag = (self.head + 1) % self.capacity
+            entry = self.entries[tag]
+            if entry.instruction.sequence_id > sequence_id:
+                first_younger = i
+                break
+        for i in range(first_younger, self.count):
+            tag = (self.head + i) % self.capacity
+            entry = self.entries[tag]
+            if entry is not None:
+                entry.instruction.squashed = True
+                removed.append(entry)
+            self.entries[tag] = None
+
+        self.count = first_younger
+        self.tail = (self.head + self.count) % self.capacity
+        return removed
 
 
 
