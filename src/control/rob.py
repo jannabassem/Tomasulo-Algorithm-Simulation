@@ -50,7 +50,7 @@ class ReorderBuffer:
         first_younger = self.count
 
         for i in range(self.count):
-            tag = (self.head + 1) % self.capacity
+            tag = (self.head + i) % self.capacity
             entry = self.entries[tag]
             if entry.instruction.sequence_id > sequence_id:
                 first_younger = i
