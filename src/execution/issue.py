@@ -20,7 +20,8 @@ class RegisterStatus:
 
     def clear_if(self, r, tag):
         #forget producer only if its still the latest one
-        if r != 0 and self.tags[r] == tag:
+        #r is none for store/beq/ret (no destination register), so skip those
+        if r is not None and r != 0 and self.tags[r] == tag:
             self.tags[r] = None
 
     def reset(self):
