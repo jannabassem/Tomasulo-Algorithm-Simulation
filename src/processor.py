@@ -109,20 +109,34 @@ class Processor:
         return (self.issue_unit.finished() and self.rob.is_empty() and not self.has_busy_stations())
 
 
+    def step_cycle(self):
+        # If the processor has already finished, don't advance
+        if self.finished():
+            return True
+
+        # Start the next cycle
+        self.cycle += 1
+        self.stats.update_cycle()
+
+        # Execute the stages in the team's agreed order
+        self.commit_stage()
+        self.writeback_stage()
+        self.execute_stage()
+        self.issue_stage()
+
+        # Clear the CDB at the end of the cycle
+        self.writeback.clear_cdb()
+
+        # Return True if the program has finished
+        return self.finished()
+
     def run(self, max_cycles=100000):
         while not self.finished():
-            self.cycle += 1
-            self.stats.update_cycle()
-
-            self.commit_stage()
-            self.writeback_stage()
-            self.execute_stage()
-            self.issue_stage()
-
-            self.writeback.clear_cdb()
 
             if self.cycle >= max_cycles:
                 raise RuntimeError("Maximum cycle limit exceeded")
+
+            self.step_cycle()
 
         return self.print_report()
 
