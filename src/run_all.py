@@ -10,8 +10,8 @@ def run_program(program_number):
     print("=" * 70)
 
     # Build file paths
-    program_path = f"programs/program{program_number}.asm"
-    memory_path = f"programs/program{program_number}_memory.txt"
+    program_path = f"../tests/programs/program{program_number}.asm"
+    memory_path = f"../tests/programs/program{program_number}_memory.txt"
 
     # Parse assembly and initial memory
     program = parse_program(program_path)
