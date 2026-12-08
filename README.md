@@ -1,226 +1,276 @@
-CSCE 3301 – COMPUTER ARCHITECTURE
-Fall 2026
-Project 2: femTomas
-Tomasulo Algorithm Simulation
+# femTomas – Tomasulo Algorithm Simulation
 
-============================================================
-1. TEAM MEMBERS
-============================================================
+**Course:** CSCE 3301 – Computer Architecture  
+**Semester:** Fall 2026  
+**Project:** Project 2 – Tomasulo Algorithm Simulation
 
-Member A:
-Name: Janna Alfiky
+## 1. Team Members
 
-Member B:
-Name: Asmaa Elshabshiri
+Janna Alfiky
+Asmaa Elshabshiri 
 
-============================================================
-2. PROJECT OVERVIEW
-============================================================
 
-This project implements a cycle-by-cycle simulator of a simplified 16-bit RISC processor using Tomasulo's algorithm with speculation.
+## 2. Project Overview
 
-The simulator demonstrates out-of-order instruction execution, reservation stations, register renaming, a Reorder Buffer (ROB), result broadcasting, in-order commitment, and speculative branch handling.
+This project implements a simplified 16-bit RISC processor using **Tomasulo's Algorithm**. The simulator demonstrates out-of-order execution, register renaming, reservation stations, speculative execution, and in-order instruction commitment.
 
-The application also includes an educational graphical user interface that allows users to execute a program stage by stage and observe the internal state of the processor.
+The processor uses a single-issue architecture and an 8-entry Reorder Buffer (ROB). Instructions can execute out of order depending on operand availability and functional-unit availability, while results are committed in program order to maintain correct architectural state.
 
-============================================================
-3. SUPPORTED INSTRUCTIONS
-============================================================
+The simulator also includes a graphical user interface that allows users to execute programs cycle by cycle and observe changes in the processor's internal components.
+
+## 3. Supported Instruction Set
 
 The simulator supports the following instructions:
 
-LOAD  - Loads a value from memory into a register.
-STORE - Stores a register value into memory.
-ADD   - Adds two register values.
-SUB   - Subtracts one register value from another.
-NOR   - Performs a bitwise NOR operation.
-MUL   - Multiplies two register values.
-BEQ   - Branches if two register values are equal.
-CALL  - Calls a subroutine and saves the return address in R1.
-RET   - Returns to the address stored in R1.
+| Instruction | Description |
+|---|---|
+| `ADD` | Adds two register values |
+| `SUB` | Subtracts one register value from another |
+| `NOR` | Performs bitwise NOR |
+| `MUL` | Multiplies two register values |
+| `LOAD` | Loads a value from memory into a register |
+| `STORE` | Stores a register value into memory |
+| `BEQ` | Branches if two registers are equal |
+| `CALL` | Calls a subroutine and saves the return address in R1 |
+| `RET` | Returns to the address stored in R1 |
 
-The processor uses 16-bit registers and memory values. It has eight general-purpose registers (R0–R7). R0 always contains zero.
+All register and memory values are represented using 16 bits. Register `R0` is permanently set to zero.
 
-============================================================
-4. MAIN FEATURES
-============================================================
+## 4. Main Features
 
-- Single-issue processor simulation.
-- Reservation stations and functional units.
-- Register renaming and dependency tracking.
-- An 8-entry Reorder Buffer.
-- Common Data Bus (CDB) result broadcasting.
-- Out-of-order execution.
-- In-order commit.
+- Tomasulo-based out-of-order instruction execution.
+- Single-instruction issue per cycle.
+- Register renaming using an 8-entry Reorder Buffer.
+- Reservation stations for different instruction types.
+- Functional units with instruction-dependent execution latencies.
+- Common Data Bus (CDB) for broadcasting execution results.
+- In-order instruction commitment.
 - Always-not-taken branch prediction.
-- Branch misprediction recovery.
-- Instruction timing table.
-- Processor performance statistics.
-- Educational Tkinter GUI.
-- Step-by-step execution through Commit, Writeback, Execute, and Issue.
-- Live display of the Register File, Register Status, Reservation Stations, ROB, and Memory.
-- Instruction Timeline showing issue, execution start, execution finish, writeback, and commit cycles.
+- Speculative execution and recovery after branch misprediction.
+- Assembly program loading and execution.
+- Initial memory loading from text files.
+- Instruction timing information, including issue, start, finish, writeback, and commit cycles.
+- Execution statistics, including total cycles, IPC, and branch misprediction rate.
+- Educational GUI for monitoring processor state cycle by cycle.
 
-============================================================
-5. PROJECT STRUCTURE
-============================================================
+## 5. Project Structure
 
+```text
 Tomasulo-Algorithm-Simulation/
-|
-|-- src/
-|   |-- processor.py
-|   |-- run_all.py
-|   |-- gui.py
-|   |
-|   |-- core/
-|   |   |-- constants.py
-|   |   |-- instruction.py
-|   |   |-- memory.py
-|   |   |-- parser.py
-|   |   |-- register_file.py
-|   |
-|   |-- execution/
-|   |   |-- execute.py
-|   |   |-- functional_units.py
-|   |   |-- issue.py
-|   |   |-- reservation_station.py
-|   |
-|   |-- control/
-|   |   |-- branch.py
-|   |   |-- commit.py
-|   |   |-- rob.py
-|   |   |-- writeback.py
-|   |
-|   |-- utils/
-|       |-- statistics.py
-|
-|-- tests/
-    |-- programs/
-        |-- program1.asm
-        |-- program1_memory.txt
-        |-- program2.asm
-        |-- program2_memory.txt
-        |-- program3.asm
-        |-- program3_memory.txt
+│
+├── src/
+│   ├── processor.py
+│   ├── run_all.py
+│   ├── gui.py
+│   │
+│   ├── core/
+│   │   ├── constants.py
+│   │   ├── instruction.py
+│   │   ├── memory.py
+│   │   ├── parser.py
+│   │   └── register_file.py
+│   │
+│   ├── execution/
+│   │   ├── execute.py
+│   │   ├── functional_units.py
+│   │   ├── issue.py
+│   │   └── reservation_station.py
+│   │
+│   ├── control/
+│   │   ├── branch.py
+│   │   ├── commit.py
+│   │   ├── rob.py
+│   │   └── writeback.py
+│   │
+│   └── utils/
+│       └── statistics.py
+│
+├── tests/
+│   └── programs/
+│       ├── program1.asm
+│       ├── program1_memory.txt
+│       ├── program2.asm
+│       ├── program2_memory.txt
+│       ├── program3.asm
+│       └── program3_memory.txt
+│
+└── README.md
+```
 
-============================================================
-6. REQUIREMENTS
-============================================================
+## 6. Requirements
 
 - Python 3
-- Tkinter for the graphical interface.
-- No additional third-party packages are required for the GUI.
+- Tkinter (for the graphical interface)
 
-============================================================
-7. HOW TO RUN
-============================================================
+No additional third-party Python packages are required if the project uses only the standard library.
 
-Open a terminal in the project directory.
+## 7. How to Run
 
-To launch the graphical interface:
+### Run the Graphical Interface
 
-    cd src
-    python3 gui.py
+Open a terminal in the project directory and run:
 
-To run the test programs from the terminal:
+```bash
+cd src
+python3 gui.py
+```
 
-    cd src
-    python3 run_all.py
+### Run All Test Programs
 
-In the GUI, select a program and click Load Program.
+To execute the test programs and display their results in the terminal:
 
-The available controls are:
+```bash
+cd src
+python3 run_all.py
+```
 
-- Load Program: Loads the selected assembly program and initial memory.
-- Next Step: Executes one processor stage.
-- Run Cycle: Completes the remaining stages of the current cycle.
-- Run All: Executes the program until completion.
-- Reset: Reloads the selected program.
+## 8. Graphical User Interface
 
-============================================================
-8. TEST PROGRAMS
-============================================================
+The simulator provides an interactive GUI for observing the processor's execution.
 
-Three assembly programs are included.
+The available controls include:
 
-Program 1:
-Tests LOAD, STORE, ADD, SUB, NOR, and MUL.
+- **Load Program:** Loads an assembly program and its initial memory values.
+- **Next Step:** Advances the simulator by one cycle.
+- **Run Cycle:** Executes the next processor cycle.
+- **Run All:** Executes the program until completion.
+- **Reset:** Resets the processor state.
 
-Program 2:
-Tests arithmetic and memory instructions with additional data dependencies.
+The interface displays the following components:
 
-Program 3:
-Tests control-flow instructions, including BEQ, CALL, and RET, using a loop.
+- **Register File:** Shows the current values of the general-purpose registers.
+- **Register Status:** Displays register renaming information.
+- **Reservation Stations:** Shows occupied stations, operands, and waiting tags.
+- **Reorder Buffer:** Displays instruction status and pending results.
+- **Memory:** Displays the current memory contents.
+- **Statistics:** Shows execution cycles, committed instructions, IPC, and branch misprediction rate.
+- **Instruction Timeline:** Shows the cycle in which each instruction was issued, started, finished, written back, and committed.
+- **Explanation Panel:** Provides explanations of the current execution stage and processor activity.
 
-============================================================
-9. TEST RESULTS
-============================================================
+## 9. Test Programs and Results
 
-The following results were obtained during the final simulation tests.
+Three assembly programs are included to test the simulator.
 
-Program 1:
-Total cycles: 33
-Instructions committed: 11
+### Program 1
 
-Final registers:
-R0=0, R1=32, R2=12, R3=20,
-R4=32, R5=65528, R6=65507, R7=240
+Tests basic arithmetic instructions and memory operations.
 
-Final memory:
-Memory[0]=12
-Memory[1]=20
-Memory[2]=32
-Memory[3]=65528
-Memory[4]=65507
-Memory[5]=240
+**Final Register Values:**
 
-Program 2:
-Total cycles: 39
-Instructions committed: 12
+| Register | Value |
+|---|---:|
+| R0 | 0 |
+| R1 | 32 |
+| R2 | 12 |
+| R3 | 20 |
+| R4 | 32 |
+| R5 | 65528 |
+| R6 | 65507 |
+| R7 | 240 |
 
-Final registers:
-R0=0, R1=0, R2=7, R3=65528,
-R4=7, R5=24464, R6=24471, R7=307
+**Final Memory Values:**
 
-Final memory:
-Memory[0]=300
-Memory[1]=300
-Memory[2]=7
-Memory[3]=24471
-Memory[4]=7
-Memory[5]=65528
+| Address | Value |
+|---|---:|
+| 0 | 12 |
+| 1 | 20 |
+| 2 | 32 |
+| 3 | 65528 |
+| 4 | 65507 |
+| 5 | 240 |
 
-Program 3:
-Total cycles: 44
-Instructions committed: 26
+**Execution Summary:**
+- Total cycles: 33
+- Instructions committed: 11
 
-Final registers:
-R0=0, R1=4, R2=0, R3=1,
-R4=15, R5=0, R6=0, R7=0
+### Program 2
 
-Final memory:
-Memory[0]=5
-Memory[1]=1
-Memory[2]=15
+Tests arithmetic operations, memory access, and additional instruction dependencies.
 
+**Final Register Values:**
 
-============================================================
-10. RELEASE NOTES
-============================================================
+| Register | Value |
+|---|---:|
+| R0 | 0 |
+| R1 | 0 |
+| R2 | 7 |
+| R3 | 65528 |
+| R4 | 7 |
+| R5 | 24464 |
+| R6 | 24471 |
+| R7 | 307 |
 
-Final Release – Fall 2026
+**Final Memory Values:**
 
-- Completed the processor simulator.
-- Integrated the instruction issue, execution, writeback, and commit stages.
-- Added an 8-entry Reorder Buffer.
-- Implemented speculative branch handling using an always-not-taken predictor.
-- Added branch recovery.
-- Added per-instruction timing information and performance statistics.
-- Added an educational graphical interface for step-by-step simulation.
-- Tested the application using three assembly programs.
+| Address | Value |
+|---|---:|
+| 0 | 300 |
+| 1 | 300 |
+| 2 | 7 |
+| 3 | 24471 |
+| 4 | 7 |
+| 5 | 65528 |
 
-Known limitations and unimplemented bonus features:
-- Hardware configuration is fixed rather than user-configurable.
-- The processor uses single-issue execution.
-- Dynamic 1-bit and 2-bit branch prediction are not implemented.
-- Cache hierarchy simulation is not implemented.
+**Execution Summary:**
+- Total cycles: 39
+- Instructions committed: 12
+
+### Program 3
+
+Tests control flow using `CALL`, `RET`, and a loop. The program calculates the sum of the integers from 1 to 5.
+
+**Final Register Values:**
+
+| Register | Value |
+|---|---:|
+| R0 | 0 |
+| R1 | 4 |
+| R2 | 0 |
+| R3 | 1 |
+| R4 | 15 |
+| R5 | 0 |
+| R6 | 0 |
+| R7 | 0 |
+
+**Final Memory Values:**
+
+| Address | Value |
+|---|---:|
+| 0 | 5 |
+| 1 | 1 |
+| 2 | 15 |
+
+**Execution Summary:**
+- Total cycles: 44
+- Instructions committed: 26
+
+## 10. Known Limitations
+
+The current implementation uses a fixed hardware configuration.
+
+The following features are not implemented:
+
+- Multiple-instruction issue.
+- Dynamic 1-bit or 2-bit branch prediction.
+- Cache hierarchy simulation.
+- Runtime modification of the number of reservation stations or functional units.
+
+## 11. Release Notes
+
+### Current Version
+
+- Implemented the Tomasulo processor simulation.
+- Added instruction parsing and assembly program loading.
+- Implemented reservation stations and functional units.
+- Added the Reorder Buffer and register renaming.
+- Implemented writeback and in-order commit stages.
+- Added branch prediction, speculative execution, and recovery.
+- Added execution statistics and instruction timing.
+- Added an interactive educational GUI.
+- Tested the simulator using three assembly programs, including a program with a loop and subroutine calls.
+
+## 12. AI Tool Usage
+
+AI tools were used as development assistance during the project. They helped with code explanations, debugging, implementation suggestions, GUI development, and documentation.
+
+The team reviewed, modified, integrated, and tested the implementation. A separate AI usage disclosure is included in the project report, documenting the tools used, the development process, and relevant prompts and responses.
