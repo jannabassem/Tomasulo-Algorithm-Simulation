@@ -113,11 +113,14 @@ class Processor:
         while not self.finished():
             self.cycle += 1
             self.stats.update_cycle()
+
             self.commit_stage()
-            self.issue_stage()
-            self.execute_stage()
             self.writeback_stage()
+            self.execute_stage()
+            self.issue_stage()
+
             self.writeback.clear_cdb()
+
             if self.cycle >= max_cycles:
                 raise RuntimeError("Maximum cycle limit exceeded")
 
