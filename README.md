@@ -1,4 +1,4 @@
-# femTomas – Tomasulo Algorithm Simulation
+# Tomasulo Algorithm Simulation
 
 **Course:** CSCE 3301 – Computer Architecture  
 **Semester:** Fall 2026  
@@ -6,7 +6,7 @@
 
 ## 1. Team Members
 
-Janna Alfiky
+Janna Alfiky,
 Asmaa Elshabshiri 
 
 
