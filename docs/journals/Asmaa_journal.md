@@ -28,6 +28,4 @@ Dec 7, 5:30 PM: Checked the ROB and reservation station flushing methods. Verifi
 
 Dec 7, 6:30 PM: Added the final simulation report to processor.py. It displays the issue, start, finish, writeback, and commit cycles for each instruction, as well as the final register and memory values, total cycles, IPC, and branch misprediction rate.
 
-Dec 7, 7:30 PM: Prepared the assembly and initial memory files for Programs 1, 2, and 3. Program 1 tests the basic instructions, Program 2 tests dependencies and register renaming, and Program 3 tests loops and branch recovery.
-
 Dec 7, 8:00 PM: Prepared run_all.py to run all three programs using the parser and separate processor instances. Started preparing for the final integration testing and checking the expected outputs.
